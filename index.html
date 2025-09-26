@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventos - Comunidad de Desarrolladores</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .header {
+        text-align: center;
+        color: white;
+        margin-bottom: 40px;
+    }
+
+    .header h1 {
+        font-size: 3rem;
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .header p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+    }
+
+    .events-grid {
+        display: grid;
+        gap: 30px;
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    }
+
+    .event-card {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .event-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+    }
+
+    .event-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 6px;
+        background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1);
+    }
+
+    .event-status {
+        display: inline-block;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .status-upcoming {
+        background: #e8f5e8;
+        color: #2d5a2d;
+    }
+
+    .status-featured {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .event-date {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 15px;
+        border-radius: 12px;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .event-date .day {
+        font-size: 2rem;
+        font-weight: bold;
+        display: block;
+    }
+
+    .event-date .month {
+        font-size: 1.1rem;
+        opacity: 0.9;
+    }
+
+    .event-title {
+        font-size: 1.8rem;
+        color: #333;
+        margin-bottom: 15px;
+        font-weight: bold;
+    }
+
+    .event-time {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+        color: #666;
+    }
+
+    .event-time svg {
+        margin-right: 10px;
+    }
+
+    .event-description {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    .event-agenda {
+        background: #f8f9fa;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
+    .agenda-title {
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+    }
+
+    .agenda-title svg {
+        margin-right: 8px;
+    }
+
+    .agenda-item {
+        display: flex;
+        margin-bottom: 10px;
+        padding: 8px 0;
+        border-bottom: 1px solid #e9ecef;
+    }
+
+    .agenda-item:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+    }
+
+    .agenda-time {
+        font-weight: bold;
+        color: #667eea;
+        min-width: 80px;
+        margin-right: 15px;
+    }
+
+    .agenda-activity {
+        color: #333;
+        flex: 1;
+    }
+
+    .event-details {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .detail-item {
+        text-align: center;
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 10px;
+    }
+
+    .detail-item svg {
+        margin-bottom: 8px;
+    }
+
+    .detail-label {
+        font-size: 0.9rem;
+        color: #666;
+        margin-bottom: 5px;
+    }
+
+    .detail-value {
+        font-weight: bold;
+        color: #333;
+    }
+
+    .cta-section {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        padding: 12px 24px;
+        border-radius: 25px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .btn svg {
+        margin-right: 8px;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-secondary {
+        background: white;
+        color: #667eea;
+        border: 2px solid #667eea;
+    }
+
+    .btn-secondary:hover {
+        background: #667eea;
+        color: white;
+    }
+
+    .footer {
+        text-align: center;
+        margin-top: 60px;
+        color: white;
+        opacity: 0.8;
+    }
+
+    @media (max-width: 768px) {
+        .header h1 {
+            font-size: 2rem;
+        }
+        
+        .events-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .event-card {
+            padding: 20px;
+        }
+        
+        .cta-section {
+            flex-direction: column;
+        }
+    }
+</style>
+
+
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Próximos Eventos</h1>
+            <p>Comunidad de Jóvenes Desarrolladores e Ingenieros</p>
+        </div>
+
+
+    <div class="events-grid">
+        <!-- Evento Principal -->
+        <div class="event-card">
+            <span class="event-status status-featured">✨ Evento Inaugural</span>
+            
+            <div class="event-date">
+                <span class="day">11</span>
+                <span class="month">Octubre 2024</span>
+            </div>
+
+            <h2 class="event-title">Primer Encuentro de la Comunidad</h2>
+            
+            <div class="event-time">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12,6 12,12 16,14"/>
+                </svg>
+                8:00 AM - 11:00 AM
+            </div>
+
+            <p class="event-description">
+                ¡Únete a nuestro evento inaugural! Conoce a otros jóvenes apasionados por el desarrollo de software e IA. 
+                Tendremos charlas inspiradoras, talleres prácticos y oportunidades de networking en un ambiente colaborativo.
+            </p>
+
+            <div class="event-agenda">
+                <div class="agenda-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                    Agenda del Evento
+                </div>
+                
+                <div class="agenda-item">
+                    <span class="agenda-time">7:30</span>
+                    <span class="agenda-activity">Recepción y bienvenida</span>
+                </div>
+                <div class="agenda-item">
+                    <span class="agenda-time">8:00</span>
+                    <span class="agenda-activity">Presentación y dinámica de socialización</span>
+                </div>
+                <div class="agenda-item">
+                    <span class="agenda-time">8:15</span>
+                    <span class="agenda-activity">Primer bloque: Ponencia principal</span>
+                </div>
+                <div class="agenda-item">
+                    <span class="agenda-time">9:15</span>
+                    <span class="agenda-activity">Break y networking</span>
+                </div>
+                <div class="agenda-item">
+                    <span class="agenda-time">9:30</span>
+                    <span class="agenda-activity">Segundo bloque: Taller interactivo</span>
+                </div>
+                <div class="agenda-item">
+                    <span class="agenda-time">10:30</span>
+                    <span class="agenda-activity">Actividad grupal</span>
+                </div>
+                <div class="agenda-item">
+                    <span class="agenda-time">10:45</span>
+                    <span class="agenda-activity">Cierre y feedback</span>
+                </div>
+            </div>
+
+            <div class="event-details">
+                <div class="detail-item">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#667eea" stroke-width="2">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    <div class="detail-label">Ubicación</div>
+                    <div class="detail-value">Por confirmar</div>
+                </div>
+                <div class="detail-item">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#667eea" stroke-width="2">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                    <div class="detail-label">Asistentes</div>
+                    <div class="detail-value">20-30 personas</div>
+                </div>
+                <div class="detail-item">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#667eea" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                        <path d="M12 17h.01"/>
+                    </svg>
+                    <div class="detail-label">Costo</div>
+                    <div class="detail-value">¡Gratis!</div>
+                </div>
+            </div>
+
+            <div class="cta-section">
+                <a href="#" class="btn btn-primary" onclick="registerEvent()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                    </svg>
+                    Registrarse Ahora
+                </a>
+                <a href="#" class="btn btn-secondary" onclick="shareEvent()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="18" cy="5" r="3"/>
+                        <circle cx="6" cy="12" r="3"/>
+                        <circle cx="18" cy="19" r="3"/>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                    </svg>
+                    Compartir
+                </a>
+            </div>
+        </div>
+
+        <!-- Próximos Eventos -->
+        <div class="event-card">
+            <span class="event-status status-upcoming">📅 Próximamente</span>
+            
+            <div class="event-date">
+                <span class="day">TBD</span>
+                <span class="month">Noviembre 2024</span>
+            </div>
+
+            <h2 class="event-title">Tech Meetup Mensual</h2>
+            
+            <div class="event-time">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12,6 12,12 16,14"/>
+                </svg>
+                Por definir
+            </div>
+
+            <p class="event-description">
+                Nuestro encuentro mensual donde compartiremos conocimientos, presentaremos proyectos en desarrollo 
+                y conectaremos con la comunidad tech local. ¡Mantente atento para más detalles!
+            </p>
+
+            <div class="event-details">
+                <div class="detail-item">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#667eea" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                    <div class="detail-label">Formato</div>
+                    <div class="detail-value">Híbrido</div>
+                </div>
+                <div class="detail-item">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#667eea" stroke-width="2">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    </svg>
+                    <div class="detail-label">Nivel</div>
+                    <div class="detail-value">Todos</div>
+                </div>
+            </div>
+
+            <div class="cta-section">
+                <a href="#" class="btn btn-secondary" onclick="notifyMe()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                    </svg>
+                    Notificarme
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>© 2024 Comunidad de Jóvenes Desarrolladores e Ingenieros | Inspirar • Capacitar • Conectar</p>
+    </div>
+</div>
+
+<script>
+    function registerEvent() {
+        // Aquí puedes agregar el enlace al formulario de Google Forms
+        alert('¡Genial! Te redirigiremos al formulario de registro.');
+        // window.open('https://forms.google.com/tu-formulario', '_blank');
+    }
+
+    function shareEvent() {
+        const url = window.location.href;
+        const text = '¡Únete al primer encuentro de nuestra comunidad de desarrolladores! 🚀';
+        
+        if (navigator.share) {
+            navigator.share({
+                title: 'Primer Encuentro - Comunidad de Desarrolladores',
+                text: text,
+                url: url
+            });
+        } else {
+            // Fallback para navegadores que no soportan Web Share API
+            const shareText = `${text} ${url}`;
+            navigator.clipboard.writeText(shareText).then(() => {
+                alert('¡Enlace copiado al portapapeles!');
+            });
+        }
+    }
+
+    function notifyMe() {
+        alert('¡Te notificaremos cuando tengamos más detalles del próximo evento!');
+        // Aquí puedes agregar lógica para suscribirse a notificaciones
+    }
+
+    // Animación de entrada
+    document.addEventListener('DOMContentLoaded', function() {
+        const cards = document.querySelectorAll('.event-card');
+        cards.forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            setTimeout(() => {
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, index * 200);
+        });
+    });
+</script>
+
+
+</body>
+</html>
